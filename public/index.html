@@ -101,10 +101,10 @@
     const GROUND_HEIGHT = 96;
     const PLAYABLE_HEIGHT = HEIGHT - GROUND_HEIGHT;
 
-    const GRAVITY = 980;
-    const FLAP_UP_VELOCITY = -350;
-    const DIVE_DOWN_VELOCITY = 370;
-    const MAX_FALL_SPEED = 560;
+    const GRAVITY = 620;
+    const FLAP_UP_VELOCITY = -285;
+    const DIVE_DOWN_VELOCITY = 240;
+    const MAX_FALL_SPEED = 340;
 
     const PIPE_WIDTH = 74;
     const PIPE_CAP_HEIGHT = 28;
@@ -247,7 +247,7 @@
           sfx.dive();
           spawnParticles(BIRD_X - 6, birdY - 8, 6, "#ffe882", -60);
         } else if (state === "playing") {
-          birdVy = Math.max(birdVy + 200, DIVE_DOWN_VELOCITY);
+          birdVy = Math.max(birdVy + 140, DIVE_DOWN_VELOCITY);
           sfx.dive();
           spawnParticles(BIRD_X - 6, birdY - 8, 6, "#ffe882", -60);
         }

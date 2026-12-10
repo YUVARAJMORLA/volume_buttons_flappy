@@ -36,10 +36,10 @@ PLAYABLE_HEIGHT = HEIGHT - GROUND_HEIGHT
 FPS = 60
 
 # Physics
-GRAVITY = 980.0
-FLAP_UP_VELOCITY = -350.0
-DIVE_DOWN_VELOCITY = 370.0
-MAX_FALL_SPEED = 560.0
+GRAVITY = 620.0
+FLAP_UP_VELOCITY = -285.0
+DIVE_DOWN_VELOCITY = 240.0
+MAX_FALL_SPEED = 340.0
 
 # Pipe settings
 PIPE_WIDTH = 74
@@ -376,7 +376,7 @@ class FlappyEarphoneGame:
                 self.sounds.play(self.sounds.dive_down)
                 self.spawn_particles(BIRD_X - 6, self.bird_y - 8, 6, (255, 232, 130), vy_bias=-60)
             elif self.state == "playing":
-                self.bird_vy = max(self.bird_vy + 200.0, DIVE_DOWN_VELOCITY)
+                self.bird_vy = max(self.bird_vy + 140.0, DIVE_DOWN_VELOCITY)
                 self.sounds.play(self.sounds.dive_down)
                 self.spawn_particles(BIRD_X - 6, self.bird_y - 8, 6, (255, 232, 130), vy_bias=-60)
 
