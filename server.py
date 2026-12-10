@@ -36,7 +36,26 @@ class GameHTTPHandler(SimpleHTTPRequestHandler):
         pass
 
 
-# Top-level handler for platforms like Vercel's Python runtime
+# Top-level WSGI entrypoint for Vercel's Python runtime
+def app(environ: dict, start_response: object) -> list[bytes]:
+    path = environ.get("PATH_INFO", "/")
+    if path == "/health":
+        body = json.dumps({"status": "ok"}).encode("utf-8")
+        start_response(
+            "200 OK",
+            [("Content-Type", "application/json"), ("Content-Length", str(len(body)))],
+        )
+        return [body]
+
+    body = (PUBLIC_DIR / "index.html").read_bytes()
+    start_response(
+        "200 OK",
+        [("Content-Type", "text/html; charset=utf-8"), ("Content-Length", str(len(body)))],
+    )
+    return [body]
+
+
+# Top-level handler for BaseHTTPRequestHandler-compatible runners
 handler = GameHTTPHandler
 
 

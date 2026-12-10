@@ -1,1 +1,2 @@
-pygame==2.6.1
+# Web deployment has no third-party Python dependencies.
+# For the desktop Pygame app, install: pip install -r requirements-desktop.txt

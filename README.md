@@ -19,7 +19,7 @@ A Flappy Bird-style game with wired earphone controls (`Volume Up`, `Volume Down
 
 ### Run Locally (Desktop Pygame)
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-desktop.txt
 python main.py
 ```
 
