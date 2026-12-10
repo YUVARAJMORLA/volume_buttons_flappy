@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import functools
 import json
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -12,7 +11,11 @@ PUBLIC_DIR = Path(__file__).resolve().parent / "public"
 
 
 class GameHTTPHandler(SimpleHTTPRequestHandler):
-    """Serves static files from public/ and a /health endpoint for Render."""
+    """Serves static files from public/ and a /health endpoint for Render/Vercel."""
+
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        kwargs.setdefault("directory", str(PUBLIC_DIR))
+        super().__init__(*args, **kwargs)
 
     def do_GET(self) -> None:
         if self.path == "/health":
@@ -33,10 +36,13 @@ class GameHTTPHandler(SimpleHTTPRequestHandler):
         pass
 
 
+# Top-level handler for platforms like Vercel's Python runtime
+handler = GameHTTPHandler
+
+
 def main() -> None:
     port = int(os.environ.get("PORT", "10000"))
-    handler = functools.partial(GameHTTPHandler, directory=str(PUBLIC_DIR))
-    server = ThreadingHTTPServer(("0.0.0.0", port), handler)
+    server = ThreadingHTTPServer(("0.0.0.0", port), GameHTTPHandler)
     print(f"Flappy Earphone web server listening on 0.0.0.0:{port}", flush=True)
     try:
         server.serve_forever()
