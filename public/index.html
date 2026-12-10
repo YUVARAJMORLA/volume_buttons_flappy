@@ -16,8 +16,13 @@
       --blue: #3a98f2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
     body {
-      min-height: 100vh;
+      height: 100dvh;
       background: radial-gradient(circle at top, #1e293b, #0b1120 70%);
       color: var(--text);
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -25,23 +30,25 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      gap: 12px;
+      padding: clamp(6px, 1.4vh, 16px) 12px;
       user-select: none;
     }
     .game-shell {
+      --stage-w: min(calc((100dvh - 118px) * 2 / 3), calc(100vw - 24px), 560px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 480px;
+      justify-content: center;
+      gap: clamp(6px, 1vh, 10px);
+      width: var(--stage-w);
+      max-width: 100%;
     }
     canvas {
       width: 100%;
-      max-width: 480px;
+      height: auto;
+      max-height: calc(100dvh - 118px);
       aspect-ratio: 2 / 3;
-      border-radius: 16px;
+      border-radius: 14px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
       border: 3px solid #334155;
       background: #5cc0f5;
@@ -56,9 +63,9 @@
     }
     button.ctrl {
       border: none;
-      border-radius: 12px;
-      padding: 12px 8px;
-      font-size: 14px;
+      border-radius: 10px;
+      padding: clamp(8px, 1.2vh, 12px) 6px;
+      font-size: clamp(12px, 1.6vh, 14px);
       font-weight: 700;
       color: #fff;
       cursor: pointer;
@@ -71,10 +78,15 @@
     .btn-down { background: var(--orange); }
     .btn-pause { background: var(--blue); }
     .note {
-      font-size: 12px;
+      font-size: clamp(10px, 1.35vh, 12px);
       color: var(--muted);
       text-align: center;
-      line-height: 1.45;
+      line-height: 1.35;
+    }
+    @media (max-height: 540px) {
+      .note { display: none; }
+      .game-shell { --stage-w: min(calc((100dvh - 76px) * 2 / 3), calc(100vw - 24px), 560px); }
+      canvas { max-height: calc(100dvh - 76px); }
     }
   </style>
 </head>
